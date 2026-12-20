@@ -1,0 +1,21 @@
+# Live price table (Ematiq take-home)
+
+React + TS7 SPA: food/drink prices streamed over WS, item data fetched over HTTP.
+Spec: task.md, api-specification.md · Plan: docs/plan.md · ACs: docs/acceptance.md · Why: docs/decisions.md
+
+## Invariants
+1. A cell re-renders only when its displayed string changes (see docs/decisions.md).
+2. At most one HTTP request per 5 s; all fetches go through src/data/fetch-queue.ts.
+3. WS/HTTP input is decoded with Effect Schema at the boundary; invalid data is dropped and logged.
+4. Pure core, side effects at the edges; immutable data.
+5. "Now"/"today" are injected; formatters never read the clock.
+6. Formatting uses the cached cs-CZ Intl formatters in src/format/.
+7. data-server.mjs is read-only. Effect is v3: no v4 APIs.
+
+## Workflow
+- Read docs/plan.md and docs/acceptance.md before changing behaviour.
+- A behaviour change starts with a test named after its AC id.
+- Small conventional commits in English, one concern each.
+
+## Commands
+pnpm dev | pnpm typecheck | pnpm lint | pnpm test | pnpm test:e2e | pnpm build
