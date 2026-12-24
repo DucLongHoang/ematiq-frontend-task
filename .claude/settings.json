@@ -1,37 +1,38 @@
 {
-	"permissions": {
-		"allow": [
-			"Bash(pnpm typecheck)",
-			"Bash(pnpm lint*)",
-			"Bash(pnpm test*)",
-			"Bash(pnpm build)",
-			"Bash(git status)",
-			"Bash(git diff*)",
-			"Bash(git log*)"
-		],
-		"deny": ["Edit(./data-server.mjs)", "Write(./data-server.mjs)"]
-	},
-	"hooks": {
-		"PostToolUse": [
-			{
-				"matcher": "Edit|Write",
-				"hooks": [
-					{
-						"type": "command",
-						"command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/after-edit.sh"
-					}
-				]
-			}
-		],
-		"Stop": [
-			{
-				"hooks": [
-					{
-						"type": "command",
-						"command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/verify.sh"
-					}
-				]
-			}
-		]
-	}
+  "permissions": {
+    "allow": [
+      "Bash(pnpm typecheck)",
+      "Bash(pnpm lint*)",
+      "Bash(pnpm test*)",
+      "Bash(pnpm build)",
+      "Bash(git status)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(pnpm format*)"
+    ],
+    "deny": ["Edit(./data-server.mjs)", "Write(./data-server.mjs)"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/after-edit.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/verify.sh"
+          }
+        ]
+      }
+    ]
+  }
 }
