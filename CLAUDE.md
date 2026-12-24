@@ -15,9 +15,10 @@ Spec: task.md, api-specification.md · Plan: docs/plan.md · ACs: docs/acceptanc
 
 ## Workflow
 
-- Read docs/plan.md and docs/acceptance.md before changing behaviour.
-- A behaviour change starts with a test named after its AC id.
-- Small conventional commits in English, one concern each.
+- Read docs/plan.md and docs/acceptance.md before changing behavior.
+- A behavior change starts with a test named after its AC id.
+- Small conventional commits, one concern each.
+- US English everywhere: code, docs, commits (behavior, color, initialize).
 
 ## Commands
 
