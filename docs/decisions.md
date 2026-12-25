@@ -44,3 +44,7 @@ This file holds answered questions and technical decisions. Newest last.
   and `fetch` outside edge modules.
 - **Test scope:** formatter tests from the task's examples, fake-timer queue tests, Profiler
   render tests, 1–2 Playwright tests, GitHub Actions CI. The acceptance doc maps ACs to tests.
+- **No decimal library.** Prices are displayed and compared, never calculated with, and `Intl`
+  rounds to two decimals. Revisit if the app starts adding or converting amounts.
+- **Dates use Temporal through `temporal-polyfill`.** "Now" is a zoned date-time passed in, so it
+  carries both today's date and the time zone. `Intl` produces the Czech text.
