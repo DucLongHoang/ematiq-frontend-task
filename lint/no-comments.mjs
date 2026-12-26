@@ -1,4 +1,4 @@
-const directive = /^\s*(oxlint-disable|eslint-disable|@ts-expect-error)/;
+const directive = /^\s*(oxlint-disable|eslint-disable|@ts-expect-error)/
 
 export default {
   meta: { name: "local" },
@@ -17,12 +17,12 @@ export default {
                   node: comment,
                   message:
                     "No comments. Rename, extract a function, or write a test that states it.",
-                });
+                })
               }
             }
           },
-        };
+        }
       },
     },
   },
-};
+}

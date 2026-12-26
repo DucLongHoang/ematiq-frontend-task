@@ -1,38 +1,38 @@
-import { Either, ParseResult, Schema } from "effect";
-import { Temporal } from "temporal-polyfill";
+import { Either, ParseResult, Schema } from "effect"
+import { Temporal } from "temporal-polyfill"
 
 export type DecodedList<A> = {
-  readonly values: readonly A[];
-  readonly problems: readonly string[];
-};
+  readonly values: readonly A[]
+  readonly problems: readonly string[]
+}
 
 const describeError = (error: ParseResult.ParseError) =>
-  ParseResult.TreeFormatter.formatErrorSync(error);
+  ParseResult.TreeFormatter.formatErrorSync(error)
 
-const decodeJsonArray = Schema.decodeUnknownEither(Schema.parseJson(Schema.Array(Schema.Unknown)));
+const decodeJsonArray = Schema.decodeUnknownEither(Schema.parseJson(Schema.Array(Schema.Unknown)))
 
 const decodeListOf = <A, I>(schema: Schema.Schema<A, I>) => {
-  const decodeEntry = Schema.decodeUnknownEither(schema);
+  const decodeEntry = Schema.decodeUnknownEither(schema)
 
   return (input: unknown): DecodedList<A> => {
-    const list = decodeJsonArray(input);
+    const list = decodeJsonArray(input)
 
     if (Either.isLeft(list)) {
-      return { values: [], problems: [describeError(list.left)] };
+      return { values: [], problems: [describeError(list.left)] }
     }
 
-    const entries = list.right.map((entry) => decodeEntry(entry));
+    const entries = list.right.map((entry) => decodeEntry(entry))
 
     return {
       values: entries.flatMap((entry) => (Either.isRight(entry) ? [entry.right] : [])),
       problems: entries.flatMap((entry, index) =>
         Either.isLeft(entry) ? [`entry ${index}: ${describeError(entry.left)}`] : [],
       ),
-    };
-  };
-};
+    }
+  }
+}
 
-const Currency = Schema.Literal("CZK", "EUR");
+const Currency = Schema.Literal("CZK", "EUR")
 
 const PriceUpdate = Schema.transform(
   Schema.Tuple(Schema.NonEmptyString, Schema.Finite, Currency),
@@ -42,11 +42,11 @@ const PriceUpdate = Schema.transform(
     decode: ([id, amount, currency]) => ({ id, amount, currency }),
     encode: ({ id, amount, currency }) => [id, amount, currency] as const,
   },
-);
+)
 
-export type PriceUpdate = typeof PriceUpdate.Type;
+export type PriceUpdate = typeof PriceUpdate.Type
 
-export const decodePriceMessage = decodeListOf(PriceUpdate);
+export const decodePriceMessage = decodeListOf(PriceUpdate)
 
 const InstantFromString = Schema.transformOrFail(
   Schema.String,
@@ -60,9 +60,9 @@ const InstantFromString = Schema.transformOrFail(
       }),
     encode: (instant) => ParseResult.succeed(instant.toString()),
   },
-);
+)
 
-const Flag = Schema.optionalWith(Schema.Boolean, { default: () => false });
+const Flag = Schema.optionalWith(Schema.Boolean, { default: () => false })
 
 const Item = Schema.Struct({
   id: Schema.NonEmptyString,
@@ -73,8 +73,8 @@ const Item = Schema.Struct({
   isVegetarian: Flag,
   isVegan: Flag,
   isAlcoholic: Flag,
-});
+})
 
-export type Item = typeof Item.Type;
+export type Item = typeof Item.Type
 
-export const decodeItems = decodeListOf(Item);
+export const decodeItems = decodeListOf(Item)
