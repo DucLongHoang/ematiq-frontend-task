@@ -1,3 +1,3 @@
 export function App() {
-  return <h1>Live prices</h1>;
+  return <h1>Live prices</h1>
 }

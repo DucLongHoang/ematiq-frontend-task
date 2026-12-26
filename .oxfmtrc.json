@@ -1,4 +1,5 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
   "ignorePatterns": ["data-server.mjs", "task.md", "api-specification.md", "pnpm-lock.yaml"]
 }
