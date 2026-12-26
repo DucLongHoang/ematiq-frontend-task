@@ -39,7 +39,12 @@ This file holds answered questions and technical decisions. Newest last.
 - **A cell's value is its formatted string.** One atom per id; each cell reads a derived atom
   holding its string, so an equal string causes no render. Rows are memoized and keyed by id.
 - **The fetch queue is a pure function**, `(state, event) → [state, commands]`. Timers and fetch
-  live at the edge in Effect. Tested with fake timers, plus at most one property test.
+  live at the edge in Effect. Tested with `TestClock`, plus at most one property test.
+- **Timers, timeouts and "now" go through Effect, not raw timers or Vitest fake timers.**
+  `Effect.sleep`, `Effect.timeout` and `Clock` are canceled together when the fiber is interrupted
+  (the timeout aborts the fetch), so there are no timer ids or `AbortController`s to clean up by
+  hand. `TestClock` moves time per test without replacing globals. Plain TS works for one timer;
+  the gate, request timeouts and WS reconnect would each repeat that cleanup.
 - **Lint bans enforce the boundaries:** `useEffect`, raw timers, `Date`, `JSON.parse`, reading
   the clock, and `fetch`/`WebSocket` outside edge modules (`src/data/http.ts`,
   `src/data/price-stream.ts`, `src/clock.ts`). Rules in prose drift; checks don't.
@@ -51,7 +56,7 @@ This file holds answered questions and technical decisions. Newest last.
   The compiler takes what it can check; lint takes the rest.
 - **Conventional commits** are checked by `.githooks/commit-msg`, wired by `pnpm install`
   (`prepare`). A zero-dependency shell check instead of commitlint and husky.
-- **Test scope:** formatter tests from the task's examples, fake-timer queue tests, Profiler
+- **Test scope:** formatter tests from the task's examples, `TestClock` queue tests, Profiler
   render tests, 1–2 Playwright tests, GitHub Actions CI. The acceptance doc maps ACs to tests.
 - **No decimal library.** Prices are displayed and compared, never calculated with, and `Intl`
   rounds to two decimals. Revisit if the app starts adding or converting amounts.
