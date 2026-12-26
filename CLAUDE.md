@@ -25,4 +25,4 @@ Lint enforces no comments, no effects, no raw timers or clock, and network only 
 
 ## Commands
 
-pnpm dev | pnpm typecheck | pnpm lint (oxlint, type-aware) | pnpm format | pnpm test | pnpm test:e2e | pnpm build
+pnpm dev | pnpm typecheck | pnpm lint (oxlint, type-aware) | pnpm lint:fix | pnpm format | pnpm test | pnpm test:e2e | pnpm build

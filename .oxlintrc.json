@@ -29,6 +29,11 @@
       }
     ],
     "local/no-comments": "error",
+    "@stylistic/padding-line-between-statements": [
+      "error",
+      { "blankLine": "always", "prev": "*", "next": ["return", "block-like"] },
+      { "blankLine": "always", "prev": "block-like", "next": "*" }
+    ],
     "no-restricted-imports": [
       "error",
       {
@@ -162,7 +167,7 @@
       }
     ]
   },
-  "jsPlugins": ["./lint/no-comments.mjs"],
+  "jsPlugins": ["./lint/no-comments.mjs", "@stylistic/eslint-plugin"],
   "overrides": [
     {
       "files": ["src/data/http.ts"],
