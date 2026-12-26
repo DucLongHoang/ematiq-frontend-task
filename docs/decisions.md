@@ -42,6 +42,8 @@ This file holds answered questions and technical decisions. Newest last.
   live at the edge in Effect. Tested with fake timers, plus at most one property test.
 - **Lint bans enforce the boundaries:** `useEffect`, raw timers, `JSON.parse`, reading the clock,
   and `fetch` outside edge modules.
+- **Conventional commits** are checked by `.githooks/commit-msg`, wired by `pnpm install`
+  (`prepare`). A zero-dependency shell check instead of commitlint and husky.
 - **Test scope:** formatter tests from the task's examples, fake-timer queue tests, Profiler
   render tests, 1–2 Playwright tests, GitHub Actions CI. The acceptance doc maps ACs to tests.
 - **No decimal library.** Prices are displayed and compared, never calculated with, and `Intl`
