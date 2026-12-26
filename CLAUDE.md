@@ -13,10 +13,13 @@ Spec: task.md, api-specification.md · Plan: docs/plan.md · ACs: docs/acceptanc
 6. Formatting uses the cached cs-CZ Intl formatters in src/format/.
 7. data-server.mjs is read-only. Effect is v3: no v4 APIs.
 
+Lint enforces no comments, no effects, no raw timers or clock, and network only in edge modules (see .oxlintrc.json).
+
 ## Workflow
 
 - Read docs/plan.md and docs/acceptance.md before changing behavior.
 - A behavior change starts with a test named after its AC id.
+- A correction becomes a lint rule or a test, not a new line here.
 - Small conventional commits, one concern each.
 - US English everywhere: code, docs, commits (behavior, color, initialize).
 

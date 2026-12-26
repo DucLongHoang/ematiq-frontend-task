@@ -1,6 +1,5 @@
 import type { Temporal } from "temporal-polyfill";
 
-/** The formatters stay in UTC and are given wall-clock time, so one set serves every time zone. */
 const createFormatter = (options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat("cs-CZ", { ...options, timeZone: "UTC" });
 
@@ -21,8 +20,6 @@ const formatRelativeTo =
     return (local.year === now.year ? dayAndMonth : fullDate).format(wallClock);
   };
 
-/** `now` decides both what counts as today and the time zone shown. */
 export const formatCreatedAt = formatRelativeTo(minutes);
 
-/** `now` decides both what counts as today and the time zone shown. */
 export const formatLastUpdate = formatRelativeTo(seconds);

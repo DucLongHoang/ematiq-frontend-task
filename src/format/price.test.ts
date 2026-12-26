@@ -1,7 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { formatPrice } from "./price.ts";
 
-/** Intl separates groups and the currency with non-breaking spaces. */
 const withPlainSpaces = (text: string) => text.replaceAll(/\s/g, " ");
 
 describe("AC-05: prices", () => {

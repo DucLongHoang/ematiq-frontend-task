@@ -40,8 +40,15 @@ This file holds answered questions and technical decisions. Newest last.
   holding its string, so an equal string causes no render. Rows are memoized and keyed by id.
 - **The fetch queue is a pure function**, `(state, event) → [state, commands]`. Timers and fetch
   live at the edge in Effect. Tested with fake timers, plus at most one property test.
-- **Lint bans enforce the boundaries:** `useEffect`, raw timers, `JSON.parse`, reading the clock,
-  and `fetch` outside edge modules.
+- **Lint bans enforce the boundaries:** `useEffect`, raw timers, `Date`, `JSON.parse`, reading
+  the clock, and `fetch`/`WebSocket` outside edge modules (`src/data/http.ts`,
+  `src/data/price-stream.ts`, `src/clock.ts`). Rules in prose drift; checks don't.
+- **No comments.** Names, small functions and tests carry the meaning. A local oxlint rule
+  (`lint/no-comments.mjs`) allows only tool directives, so the after-edit hook rejects the rest.
+- **Size and complexity caps:** complexity 10, nesting depth 3, 3 parameters, 50 lines per
+  function, 300 per file (ESLint's defaults, McCabe's 10). `type` over `interface`, no `any`,
+  no `!`, exhaustive switches, strict compiler flags (`noUncheckedIndexedAccess` and others).
+  The compiler takes what it can check; lint takes the rest.
 - **Conventional commits** are checked by `.githooks/commit-msg`, wired by `pnpm install`
   (`prepare`). A zero-dependency shell check instead of commitlint and husky.
 - **Test scope:** formatter tests from the task's examples, fake-timer queue tests, Profiler

@@ -27,6 +27,257 @@
       {
         "allowConstantExport": true
       }
+    ],
+    "local/no-comments": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "react",
+            "importNames": ["useEffect", "useLayoutEffect", "useInsertionEffect"],
+            "message": "No effects in components. Subscribe in atoms (onMount) or at the edge."
+          }
+        ]
+      }
+    ],
+    "no-restricted-properties": [
+      "error",
+      {
+        "object": "React",
+        "property": "useEffect",
+        "message": "No effects in components. Subscribe in atoms (onMount) or at the edge."
+      },
+      {
+        "object": "React",
+        "property": "useLayoutEffect",
+        "message": "No effects in components. Subscribe in atoms (onMount) or at the edge."
+      },
+      {
+        "object": "JSON",
+        "property": "parse",
+        "message": "Decode with Effect Schema (Schema.parseJson) in src/data/decode.ts."
+      },
+      {
+        "object": "Temporal",
+        "property": "Now",
+        "message": "\"Now\" is injected. Take it as a parameter."
+      }
+    ],
+    "no-restricted-globals": [
+      "error",
+      {
+        "name": "Date",
+        "message": "Use Temporal. \"Now\" is injected. Take it as a parameter."
+      },
+      {
+        "name": "setTimeout",
+        "message": "Timers belong in Effect (Effect.sleep, Schedule) so tests control time."
+      },
+      {
+        "name": "setInterval",
+        "message": "Timers belong in Effect (Effect.sleep, Schedule) so tests control time."
+      },
+      {
+        "name": "clearTimeout",
+        "message": "Timers belong in Effect (Effect.sleep, Schedule) so tests control time."
+      },
+      {
+        "name": "clearInterval",
+        "message": "Timers belong in Effect (Effect.sleep, Schedule) so tests control time."
+      },
+      {
+        "name": "fetch",
+        "message": "Only edge modules talk to the network."
+      },
+      {
+        "name": "WebSocket",
+        "message": "Only edge modules talk to the network."
+      },
+      {
+        "name": "XMLHttpRequest",
+        "message": "Only edge modules talk to the network."
+      }
+    ],
+    "typescript/consistent-type-definitions": ["error", "type"],
+    "typescript/consistent-type-imports": "error",
+    "typescript/array-type": [
+      "error",
+      {
+        "default": "array-simple"
+      }
+    ],
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+    "typescript/no-unnecessary-condition": "error",
+    "complexity": ["error", 10],
+    "max-depth": ["error", 3],
+    "max-nested-callbacks": ["error", 3],
+    "max-params": ["error", 3],
+    "max-lines-per-function": [
+      "error",
+      {
+        "max": 50,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
+    "max-lines": [
+      "error",
+      {
+        "max": 300,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
+    ],
+    "react/jsx-max-depth": [
+      "error",
+      {
+        "max": 6
+      }
+    ],
+    "no-nested-ternary": "error",
+    "no-else-return": "error",
+    "curly": "error",
+    "eqeqeq": "error",
+    "prefer-const": "error",
+    "no-param-reassign": [
+      "error",
+      {
+        "props": true
+      }
+    ],
+    "prefer-template": "error",
+    "import/no-cycle": "error",
+    "import/no-default-export": "error",
+    "oxc/no-barrel-file": "error",
+    "unicorn/filename-case": [
+      "error",
+      {
+        "cases": {
+          "kebabCase": true,
+          "pascalCase": true
+        }
+      }
     ]
-  }
+  },
+  "jsPlugins": ["./lint/no-comments.mjs"],
+  "overrides": [
+    {
+      "files": ["src/data/http.ts"],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "Date",
+            "message": "Use Temporal. \"Now\" is injected. Take it as a parameter."
+          },
+          {
+            "name": "setTimeout",
+            "message": "Timers belong in Effect (Effect.sleep, Schedule) so tests control time."
+          },
+          {
+            "name": "setInterval",
+            "message": "Timers belong in Effect (Effect.sleep, Schedule) so tests control time."
+          },
+          {
+            "name": "clearTimeout",
+            "message": "Timers belong in Effect (Effect.sleep, Schedule) so tests control time."
+          },
+          {
+            "name": "clearInterval",
+            "message": "Timers belong in Effect (Effect.sleep, Schedule) so tests control time."
+          },
+          {
+            "name": "WebSocket",
+            "message": "Only edge modules talk to the network."
+          },
+          {
+            "name": "XMLHttpRequest",
+            "message": "Only edge modules talk to the network."
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/data/price-stream.ts"],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "Date",
+            "message": "Use Temporal. \"Now\" is injected. Take it as a parameter."
+          },
+          {
+            "name": "setTimeout",
+            "message": "Timers belong in Effect (Effect.sleep, Schedule) so tests control time."
+          },
+          {
+            "name": "setInterval",
+            "message": "Timers belong in Effect (Effect.sleep, Schedule) so tests control time."
+          },
+          {
+            "name": "clearTimeout",
+            "message": "Timers belong in Effect (Effect.sleep, Schedule) so tests control time."
+          },
+          {
+            "name": "clearInterval",
+            "message": "Timers belong in Effect (Effect.sleep, Schedule) so tests control time."
+          },
+          {
+            "name": "fetch",
+            "message": "Only edge modules talk to the network."
+          },
+          {
+            "name": "XMLHttpRequest",
+            "message": "Only edge modules talk to the network."
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/clock.ts"],
+      "rules": {
+        "no-restricted-properties": [
+          "error",
+          {
+            "object": "React",
+            "property": "useEffect",
+            "message": "No effects in components. Subscribe in atoms (onMount) or at the edge."
+          },
+          {
+            "object": "React",
+            "property": "useLayoutEffect",
+            "message": "No effects in components. Subscribe in atoms (onMount) or at the edge."
+          },
+          {
+            "object": "JSON",
+            "property": "parse",
+            "message": "Decode with Effect Schema (Schema.parseJson) in src/data/decode.ts."
+          }
+        ]
+      }
+    },
+    {
+      "files": ["*.config.ts", "lint/**"],
+      "rules": {
+        "no-restricted-globals": "off"
+      }
+    },
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "e2e/**"],
+      "rules": {
+        "max-lines-per-function": "off",
+        "max-nested-callbacks": "off",
+        "max-params": "off"
+      }
+    },
+    {
+      "files": ["*.config.ts", "lint/**"],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    }
+  ]
 }
