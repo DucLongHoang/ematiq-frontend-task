@@ -16,11 +16,13 @@ const decodeListOf = <A, I>(schema: Schema.Schema<A, I>) => {
 
   return (input: unknown): Decoded<A> => {
     const list = decodeJsonArray(input);
+
     if (Either.isLeft(list)) {
       return { values: [], problems: [describeError(list.left)] };
     }
 
     const entries = list.right.map((entry) => decodeEntry(entry));
+
     return {
       values: entries.flatMap((entry) => (Either.isRight(entry) ? [entry.right] : [])),
       problems: entries.flatMap((entry, index) =>

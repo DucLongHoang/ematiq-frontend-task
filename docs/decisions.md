@@ -50,6 +50,8 @@ This file holds answered questions and technical decisions. Newest last.
   `src/data/price-stream.ts`, `src/clock.ts`). Rules in prose drift; checks don't.
 - **No comments.** Names, small functions and tests carry the meaning. A local oxlint rule
   (`lint/no-comments.mjs`) allows only tool directives, so the after-edit hook rejects the rest.
+- **Blank lines around blocks and before `return`** come from a lint rule, because oxfmt has no
+  option for them. `pnpm lint:fix` adds the missing ones.
 - **Size and complexity caps:** complexity 10, nesting depth 3, 3 parameters, 50 lines per
   function, 300 per file (ESLint's defaults, McCabe's 10). `type` over `interface`, no `any`,
   no `!`, exhaustive switches, strict compiler flags (`noUncheckedIndexedAccess` and others).

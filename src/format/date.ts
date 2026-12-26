@@ -17,6 +17,7 @@ const formatRelativeTo =
     if (local.toPlainDate().equals(now.toPlainDate())) {
       return today.format(wallClock);
     }
+
     return (local.year === now.year ? dayAndMonth : fullDate).format(wallClock);
   };
 
