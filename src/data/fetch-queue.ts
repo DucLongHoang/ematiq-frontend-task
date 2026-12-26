@@ -9,7 +9,7 @@ export type PriceUpdateWithTime = WithTime<PriceUpdate>;
 
 export type TableRow = Readonly<{ item: Item; price: PriceUpdateWithTime }>;
 
-type ItemIds = readonly string[];
+export type ItemIds = readonly string[];
 
 type WaitingPrice = Readonly<{ price: PriceUpdateWithTime; failedAttempts: number }>;
 
