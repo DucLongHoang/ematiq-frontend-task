@@ -115,7 +115,10 @@
     "typescript/no-explicit-any": "error",
     "typescript/no-non-null-assertion": "error",
     "typescript/switch-exhaustiveness-check": "error",
-    "typescript/no-unnecessary-condition": "error",
+    "typescript/no-unnecessary-condition": [
+      "error",
+      { "allowConstantLoopConditions": "only-allowed-literals" }
+    ],
     "complexity": ["error", 10],
     "max-depth": ["error", 3],
     "max-nested-callbacks": ["error", 3],
