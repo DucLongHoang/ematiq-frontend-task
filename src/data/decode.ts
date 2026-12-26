@@ -1,7 +1,7 @@
 import { Either, ParseResult, Schema } from "effect";
 import { Temporal } from "temporal-polyfill";
 
-export type Decoded<A> = {
+export type DecodedList<A> = {
   readonly values: readonly A[];
   readonly problems: readonly string[];
 };
@@ -14,7 +14,7 @@ const decodeJsonArray = Schema.decodeUnknownEither(Schema.parseJson(Schema.Array
 const decodeListOf = <A, I>(schema: Schema.Schema<A, I>) => {
   const decodeEntry = Schema.decodeUnknownEither(schema);
 
-  return (input: unknown): Decoded<A> => {
+  return (input: unknown): DecodedList<A> => {
     const list = decodeJsonArray(input);
 
     if (Either.isLeft(list)) {
