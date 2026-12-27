@@ -11,6 +11,9 @@ importers:
       '@blueprintjs/core':
         specifier: ^6.25.1
         version: 6.25.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      countries-list:
+        specifier: ^3.4.1
+        version: 3.4.1
       effect:
         specifier: ^3.22.6
         version: 3.22.6
@@ -887,6 +890,9 @@ packages:
   cookie@2.0.2:
     resolution: {integrity: sha512-SL0cVuEdETEp7pN0FuZb01toc3vnODEfVUCooxG1SJN0yIirh7JMb9X9bvfCFf0vzzbT68RdbKDHYTiWy7a7iw==}
     engines: {node: '>=22'}
+
+  countries-list@3.4.1:
+    resolution: {integrity: sha512-sKLGAZD5EAdzQwQ19vOp/9u33MTjmZ0CkdXPYtp/An6cyIlJ/E8TwGf2FcPe1AnzHO+h7nbTfoHyXIi58Hpa+Q==}
 
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
@@ -2090,6 +2096,8 @@ snapshots:
       upper-case: 2.0.2
 
   cookie@2.0.2: {}
+
+  countries-list@3.4.1: {}
 
   csstype@3.2.4: {}
 
