@@ -88,6 +88,19 @@ describe("AC-07: sorting by any column", () => {
     expect(order().join(" ")).toBe(up)
   })
 
+  test("AC-07: text sorts in English order, where Ch comes before H", () => {
+    const { store, sortBy, order } = fillTable()
+    const price = { amount: 1, currency: "CZK", at: at("2026-12-31T10:00:00") } as const
+    store.set(addRowsAtom, [
+      row({ id: "hummus", name: "Hummus" }, price),
+      row({ id: "bread", name: "Chléb" }, price),
+    ])
+
+    sortBy("name")
+
+    expect(order()).toEqual(["cider", "bread", "cake", "hummus", "bun"])
+  })
+
   test("AC-07: another column starts by sorting up", () => {
     const { sortBy, order } = fillTable()
 
