@@ -26,6 +26,10 @@ vi.mock("react/jsx-dev-runtime", async (importOriginal) => {
       renderedCells.push(props.children)
     }
 
+    if (type === "th") {
+      renderedCells.push("header")
+    }
+
     return runtime.jsxDEV(...args)
   }
 
@@ -98,7 +102,8 @@ describe("AC-01: a price change renders only what changed", () => {
   test("AC-01: every cell renders once when the table appears", () => {
     showTable([item("a"), item("b")])
 
-    expect(renderedCells).toHaveLength(14)
+    expect(renderedCells.filter((cell) => cell === "header")).toHaveLength(7)
+    expect(renderedCells).toHaveLength(7 + 14)
   })
 
   test("AC-01: a new price renders only the price and last update of its row", () => {
@@ -136,6 +141,69 @@ describe("AC-01: a price change renders only what changed", () => {
 
     expect(rendered).toHaveLength(7)
     expect(rendered).toContain("Name of c")
+  })
+})
+
+const names = () => screen.getAllByText(/^Name of/).map((cell) => cell.textContent)
+
+const clickHeader = (name: string) => {
+  screen.getByRole("button", { name }).click()
+}
+
+const sortDirection = (name: string) =>
+  screen.getByRole("columnheader", { name }).getAttribute("aria-sort")
+
+describe("AC-02: sorting renders no cells", () => {
+  test("AC-02: rows move, and only the sorted column's header renders", () => {
+    showTable([item("b"), item("c"), item("a")])
+
+    const renderedByName = renderedDuring(() => {
+      clickHeader("Name")
+    })
+    expect(names()).toEqual(["Name of a", "Name of b", "Name of c"])
+    expect(renderedByName).toEqual(["header"])
+
+    const renderedByNameAgain = renderedDuring(() => {
+      clickHeader("Name")
+    })
+    expect(names()).toEqual(["Name of c", "Name of b", "Name of a"])
+    expect(renderedByNameAgain).toEqual(["header"])
+    expect(animate).not.toHaveBeenCalled()
+  })
+
+  test("AC-02: a price that moves its row renders only its own cells", () => {
+    const store = showTable([item("a"), item("b")])
+    act(() => {
+      clickHeader("Price")
+    })
+
+    const rendered = renderedDuring(() => {
+      store.set(updatePricesAtom, [price("a", 20, "10:00:01")])
+    })
+
+    expect(names()).toEqual(["Name of b", "Name of a"])
+    expect(rendered).toEqual(["20 Kč", "10:00:01"])
+  })
+
+  test("AC-07: the header tells which way the column is sorted", () => {
+    showTable([item("a")])
+    expect(sortDirection("Price")).toBeNull()
+
+    act(() => {
+      clickHeader("Price")
+    })
+    expect(sortDirection("Price")).toBe("ascending")
+
+    act(() => {
+      clickHeader("Price")
+    })
+    expect(sortDirection("Price")).toBe("descending")
+
+    act(() => {
+      clickHeader("Name")
+    })
+    expect(sortDirection("Price")).toBeNull()
+    expect(sortDirection("Name")).toBe("ascending")
   })
 })
 

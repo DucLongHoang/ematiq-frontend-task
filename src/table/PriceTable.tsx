@@ -1,29 +1,22 @@
 import { HTMLTable } from "@blueprintjs/core"
-import { useAtomValue } from "jotai"
-import { PriceRow } from "./PriceRow.tsx"
-import { rowsAtom } from "./state.ts"
-
-const columns = ["Name", "Type", "Cuisine", "Tags", "Price", "Creation date", "Last update"]
+import { ColumnHeader } from "./ColumnHeader.tsx"
+import { TableBody } from "./TableBody.tsx"
 
 export function PriceTable() {
-  const rows = useAtomValue(rowsAtom)
-
   return (
     <HTMLTable compact striped>
       <thead>
         <tr>
-          {columns.map((column) => (
-            <th key={column} scope="col">
-              {column}
-            </th>
-          ))}
+          <ColumnHeader column="name" label="Name" />
+          <ColumnHeader column="type" label="Type" />
+          <ColumnHeader column="cuisine" label="Cuisine" />
+          <ColumnHeader column="tags" label="Tags" />
+          <ColumnHeader column="price" label="Price" />
+          <ColumnHeader column="createdAt" label="Creation date" />
+          <ColumnHeader column="lastUpdate" label="Last update" />
         </tr>
       </thead>
-      <tbody>
-        {rows.map((row) => (
-          <PriceRow key={row.item.id} row={row} />
-        ))}
-      </tbody>
+      <TableBody />
     </HTMLTable>
   )
 }
