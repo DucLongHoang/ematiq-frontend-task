@@ -38,6 +38,9 @@ This file holds answered questions and technical decisions. Newest last.
 
 - **A cell's value is its formatted string.** One atom per id; each cell reads a derived atom
   holding its string, so an equal string causes no render. Rows are memoized and keyed by id.
+- **A changed price flashes from the atom, not from CSS.** The price cell subscribes to its text
+  atom and calls `cell.animate`, so there is no extra render, state or timer. A CSS animation
+  restarted by `key` also plays when a row appears, moves in a sort or returns from a filter.
 - **The fetch queue is a pure function**, `(state, event) → [state, commands]`. Timers and fetch
   live at the edge in Effect. Tested with `TestClock`, plus at most one property test.
 - **Timers, timeouts and "now" go through Effect, not raw timers or Vitest fake timers.**
