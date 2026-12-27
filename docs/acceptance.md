@@ -89,7 +89,7 @@ Only the cases whose failure would fail the task. Each test carries its AC id in
 - **When** the user types in the filter box
 - **Then** exactly the rows with a match in at least one column show, all on one page
 - **And** case, accents and the kind of space do not matter: `svickova` finds "Svíčková",
-  and `1 234` finds `1 234 Kč`
+  and both `1 234` and `1234` find `1 234 Kč`
 - **And** a cuisine matches by flag, country code or country name
 
 ## Error resistance

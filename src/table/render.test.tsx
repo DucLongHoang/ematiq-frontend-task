@@ -1,10 +1,11 @@
-import { act, cleanup, render, screen, within } from "@testing-library/react"
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { Provider, createStore } from "jotai"
 import type * as JsxRuntime from "react/jsx-dev-runtime"
 import { Temporal } from "temporal-polyfill"
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
 import type { Item } from "../data/decode.ts"
 import type { PriceUpdateWithTime } from "../data/fetch-queue.ts"
+import { FilterInput } from "./FilterInput.tsx"
 import { PriceTable } from "./PriceTable.tsx"
 import { addRowsAtom, nowAtom, updatePricesAtom } from "./state.ts"
 
@@ -67,6 +68,7 @@ const showTable = (items: readonly Item[]) => {
   )
   render(
     <Provider store={store}>
+      <FilterInput />
       <PriceTable />
     </Provider>,
   )
@@ -204,6 +206,78 @@ describe("AC-02: sorting renders no cells", () => {
     })
     expect(sortDirection("Price")).toBeNull()
     expect(sortDirection("Name")).toBe("ascending")
+  })
+})
+
+const typeFilter = (value: string) => {
+  fireEvent.change(screen.getByRole("searchbox", { name: "Filter" }), { target: { value } })
+}
+
+const shownNames = () =>
+  screen
+    .getAllByRole("row")
+    .slice(1)
+    .map((row) => within(row).getAllByRole("cell")[0]?.textContent)
+
+describe("AC-02: filtering renders no cells", () => {
+  test("AC-02: rows hide and reappear without rendering or flashing", () => {
+    showTable([item("a"), item("b"), item("c")])
+
+    const renderedByTyping = renderedDuring(() => {
+      typeFilter("name of b")
+    })
+    expect(shownNames()).toEqual(["Name of b"])
+    expect(renderedByTyping).toEqual([])
+
+    const renderedByClearing = renderedDuring(() => {
+      typeFilter("")
+    })
+    expect(shownNames()).toEqual(["Name of a", "Name of b", "Name of c"])
+    expect(renderedByClearing).toEqual([])
+    expect(animate).not.toHaveBeenCalled()
+  })
+
+  test("AC-02: a hidden row reappears with its latest price and place", () => {
+    const store = showTable([item("a"), item("b")])
+    act(() => {
+      clickHeader("Price")
+    })
+    act(() => {
+      typeFilter("name of b")
+    })
+    act(() => {
+      store.set(updatePricesAtom, [price("a", 20, "10:00:01")])
+    })
+
+    const rendered = renderedDuring(() => {
+      typeFilter("")
+    })
+
+    expect(rendered).toEqual([])
+    expect(shownNames()).toEqual(["Name of b", "Name of a"])
+    expect(cellsOf("Name of a").slice(4)).toEqual(["20 Kč", "08:30", "10:00:01"])
+  })
+})
+
+describe("AC-08: filtering a live table", () => {
+  test("AC-08: a new row passes through the filter", () => {
+    const store = showTable([item("a")])
+    act(() => {
+      typeFilter("drink")
+    })
+
+    act(() => {
+      store.set(addRowsAtom, [
+        { item: item("b"), price: price("b", 7) },
+        { item: item("c", { type: "drink" }), price: price("c", 7) },
+      ])
+    })
+    expect(shownNames()).toEqual(["Name of c"])
+
+    act(() => {
+      typeFilter("")
+    })
+    expect(shownNames()).toEqual(["Name of a", "Name of b", "Name of c"])
   })
 })
 

@@ -5,6 +5,7 @@ import type { Item } from "../data/decode.ts"
 import type { PriceUpdateWithTime, TableRow } from "../data/fetch-queue.ts"
 import { formatCreatedAt, formatLastUpdate } from "../format/date.ts"
 import { formatPrice } from "../format/price.ts"
+import { createIsShownAtom } from "./filter.ts"
 
 export type RowState = Readonly<{
   item: Item
@@ -12,6 +13,7 @@ export type RowState = Readonly<{
   priceTextAtom: Atom<string>
   createdAtTextAtom: Atom<string>
   lastUpdateTextAtom: Atom<string>
+  isShownAtom: Atom<boolean>
 }>
 
 export const nowAtom = atom(Temporal.ZonedDateTime.from("1970-01-01T00:00[UTC]"))
@@ -22,17 +24,22 @@ export const rowsAtom = atom((get) => [...get(rowsByIdAtom).values()])
 
 const createRow = ({ item, price }: TableRow): RowState => {
   const priceAtom = atom(price)
+  const priceTextAtom = atom((get) => {
+    const { amount, currency } = get(priceAtom)
+
+    return formatPrice(amount, currency)
+  })
+  const createdAtTextAtom = atom((get) => formatCreatedAt(item.createdAt, get(nowAtom)))
+  const lastUpdateTextAtom = atom((get) => formatLastUpdate(get(priceAtom).at, get(nowAtom)))
+  const textAtoms = [priceTextAtom, createdAtTextAtom, lastUpdateTextAtom]
 
   return {
     item,
     priceAtom,
-    priceTextAtom: atom((get) => {
-      const { amount, currency } = get(priceAtom)
-
-      return formatPrice(amount, currency)
-    }),
-    createdAtTextAtom: atom((get) => formatCreatedAt(item.createdAt, get(nowAtom))),
-    lastUpdateTextAtom: atom((get) => formatLastUpdate(get(priceAtom).at, get(nowAtom))),
+    priceTextAtom,
+    createdAtTextAtom,
+    lastUpdateTextAtom,
+    isShownAtom: createIsShownAtom(item, textAtoms),
   }
 }
 
