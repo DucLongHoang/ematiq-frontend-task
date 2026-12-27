@@ -69,3 +69,8 @@ This file holds answered questions and technical decisions. Newest last.
   carries both today's date and the time zone. `Intl` produces the Czech text.
 - **An id the server rejects on its own is never requested again** in that session. Unlike a failed
   request, a rejection is about the id itself, and asking again would fail every batch it joins.
+- **Rows stay in order of arrival until the first click on a header**, and equal rows keep that
+  order in both directions. The task names no default order, and picking a column would guess one.
+- **Text sorts in English alphabetical order**, because the names are English; only numbers and
+  dates follow Czech rules, where `Ch` would come after `H`. Cuisines sort by country name, not
+  code, because the name is what people look for.
