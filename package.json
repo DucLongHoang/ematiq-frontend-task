@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "@blueprintjs/core": "^6.25.1",
+    "countries-list": "^3.4.1",
     "effect": "^3.22.6",
     "jotai": "^3.1.0",
     "react": "^19.3.1",
