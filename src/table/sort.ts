@@ -6,6 +6,7 @@ import type { PriceUpdateWithTime } from "../data/fetch-queue.ts"
 import { findCountry } from "../format/country.ts"
 import type { RowState } from "./state.ts"
 import { rowsAtom } from "./state.ts"
+import { tagNames } from "./tags.ts"
 
 export type SortColumn = "name" | "type" | "cuisine" | "tags" | "price" | "createdAt" | "lastUpdate"
 
@@ -21,7 +22,11 @@ const cuisineText = ({ cuisineCountry }: Item) =>
   findCountry(cuisineCountry)?.name ?? cuisineCountry
 
 const tagsText = ({ isVegetarian, isVegan, isAlcoholic }: Item) =>
-  [isVegetarian && "Vegetarian", isVegan && "Vegan", isAlcoholic && "Alcoholic"]
+  [
+    isVegetarian && tagNames.vegetarian,
+    isVegan && tagNames.vegan,
+    isAlcoholic && tagNames.alcoholic,
+  ]
     .filter(Boolean)
     .join(" ")
 
