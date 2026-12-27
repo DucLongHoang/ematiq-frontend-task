@@ -24,7 +24,8 @@ This file holds answered questions and technical decisions. Newest last.
 - **One filter box or one per column?** One box over all columns, as "matches at least one
   column" suggests.
 - **What does the filter match?** The displayed text, ignoring case, accents and the kind of
-  space, so `1 234` matches a price. For cuisine: the flag, code and country name.
+  space, so `1 234` matches a price. Spaces between digits are optional, so `1234` matches it too.
+  For cuisine: the flag, code and country name.
 - **Do rows move while prices stream in?** Yes, so the sort order is always true. The cost is
   rows jumping when sorted by price or last update.
 - **Which tags does a vegan item get?** Every tag whose flag is set, so usually both

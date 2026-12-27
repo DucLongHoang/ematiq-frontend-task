@@ -4,7 +4,7 @@ import { TableBody } from "./TableBody.tsx"
 
 export function PriceTable() {
   return (
-    <HTMLTable compact striped>
+    <HTMLTable compact className="price-table">
       <thead>
         <tr>
           <ColumnHeader column="name" label="Name" />
