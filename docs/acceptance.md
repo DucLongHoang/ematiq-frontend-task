@@ -120,17 +120,17 @@ Only the cases whose failure would fail the task. Each test carries its AC id in
 
 Planned test files. An AC is done when its test exists and passes.
 
-| AC    | Test file                                                                                | Kind                                          |
-| ----- | ---------------------------------------------------------------------------------------- | --------------------------------------------- |
-| AC-01 | `src/table/render.test.tsx`                                                              | Component, counts renders per cell            |
-| AC-02 | `src/table/render.test.tsx`                                                              | Component, counts renders per cell            |
-| AC-03 | `src/data/fetch-queue.test.ts`, `src/data/queue-runner.test.ts`                          | Unit, controlled time, one property test      |
-| AC-04 | `src/data/fetch-queue.test.ts`, `src/data/queue-runner.test.ts`                          | Unit; also `e2e/table.spec.ts`                |
-| AC-05 | `src/format/price.test.ts`                                                               | Unit, the task's examples                     |
-| AC-06 | `src/format/date.test.ts`                                                                | Unit; midnight in `src/table/render.test.tsx` |
-| AC-07 | `src/table/sort.test.ts`                                                                 | Unit; also `e2e/table.spec.ts`                |
-| AC-08 | `src/table/filter.test.ts`                                                               | Unit; also `e2e/table.spec.ts`                |
-| AC-09 | `src/data/decode.test.ts`, `src/data/http.test.ts`, `src/data/price-stream.test.ts`      | Unit                                          |
-| AC-10 | `src/data/fetch-queue.test.ts`, `src/data/queue-runner.test.ts`, `src/data/http.test.ts` | Unit, controlled time                         |
-| AC-11 | `src/data/fetch-queue.test.ts`, `src/data/http.test.ts`                                  | Unit, controlled time                         |
-| AC-12 | `src/data/price-stream.test.ts`                                                          | Integration, fake socket, controlled time     |
+| AC    | Test file                                                                                | Kind                                                                  |
+| ----- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| AC-01 | `src/table/render.test.tsx`                                                              | Component, counts renders per cell                                    |
+| AC-02 | `src/table/render.test.tsx`                                                              | Component, counts renders per cell                                    |
+| AC-03 | `src/data/fetch-queue.test.ts`, `src/data/queue-runner.test.ts`                          | Unit, controlled time, one property test                              |
+| AC-04 | `src/data/fetch-queue.test.ts`, `src/data/queue-runner.test.ts`                          | Unit; also `e2e/table.spec.ts`                                        |
+| AC-05 | `src/format/price.test.ts`                                                               | Unit, the task's examples                                             |
+| AC-06 | `src/format/date.test.ts`                                                                | Unit; midnight in `src/clock.test.ts` and `src/table/render.test.tsx` |
+| AC-07 | `src/table/sort.test.ts`                                                                 | Unit; also `e2e/table.spec.ts`                                        |
+| AC-08 | `src/table/filter.test.ts`                                                               | Unit; also `e2e/table.spec.ts`                                        |
+| AC-09 | `src/data/decode.test.ts`, `src/data/http.test.ts`, `src/data/price-stream.test.ts`      | Unit                                                                  |
+| AC-10 | `src/data/fetch-queue.test.ts`, `src/data/queue-runner.test.ts`, `src/data/http.test.ts` | Unit, controlled time                                                 |
+| AC-11 | `src/data/fetch-queue.test.ts`, `src/data/http.test.ts`                                  | Unit, controlled time                                                 |
+| AC-12 | `src/data/price-stream.test.ts`                                                          | Integration, fake socket, controlled time                             |

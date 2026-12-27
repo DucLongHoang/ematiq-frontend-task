@@ -1,3 +1,10 @@
+import { PriceTable } from "./table/PriceTable.tsx"
+
 export function App() {
-  return <h1>Live prices</h1>
+  return (
+    <main>
+      <h1>Live prices</h1>
+      <PriceTable />
+    </main>
+  )
 }
