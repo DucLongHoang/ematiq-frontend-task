@@ -19,6 +19,13 @@ Only the cases whose failure would fail the task. Each test carries its AC id in
 - **When** the user sorts by a column, or types a filter and clears it again
 - **Then** rows move, hide and reappear, and no cell renders
 
+### AC-13: a changed price flashes
+
+- **Given** a table with several rows
+- **When** a new price changes the text of one price cell
+- **Then** that cell flashes once, and no other cell does
+- **And** a price that displays the same text, a new row, sorting and filtering cause no flash
+
 ## Requests and data flow
 
 ### AC-03: at most one request per 5 seconds
@@ -134,3 +141,4 @@ Planned test files. An AC is done when its test exists and passes.
 | AC-10 | `src/data/fetch-queue.test.ts`, `src/data/queue-runner.test.ts`, `src/data/http.test.ts` | Unit, controlled time                                                 |
 | AC-11 | `src/data/fetch-queue.test.ts`, `src/data/http.test.ts`                                  | Unit, controlled time                                                 |
 | AC-12 | `src/data/price-stream.test.ts`                                                          | Integration, fake socket, controlled time                             |
+| AC-13 | `src/table/render.test.tsx`                                                              | Component, records the flashed cells                                  |

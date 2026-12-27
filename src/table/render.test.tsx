@@ -84,8 +84,12 @@ const renderedDuring = (change: () => void) => {
   )
 }
 
+const animate = vi.fn<Element["animate"]>()
+
 beforeEach(() => {
   renderedCells.length = 0
+  animate.mockClear()
+  Element.prototype.animate = animate
 })
 
 afterEach(cleanup)
@@ -132,6 +136,44 @@ describe("AC-01: a price change renders only what changed", () => {
 
     expect(rendered).toHaveLength(7)
     expect(rendered).toContain("Name of c")
+  })
+})
+
+describe("AC-13: a changed price flashes", () => {
+  test("AC-13: only the changed price cell flashes, once per change", () => {
+    const store = showTable([item("a"), item("b")])
+    const priceCell = screen.getAllByText(/Kč/)[1]
+
+    act(() => {
+      store.set(updatePricesAtom, [price("b", 13, "10:00:01")])
+    })
+    expect(animate.mock.contexts).toEqual([priceCell])
+
+    act(() => {
+      store.set(updatePricesAtom, [price("b", 14, "10:00:02")])
+    })
+    expect(animate.mock.contexts).toEqual([priceCell, priceCell])
+  })
+
+  test("AC-13: a price that looks the same does not flash", () => {
+    const store = showTable([item("a")])
+
+    act(() => {
+      store.set(updatePricesAtom, [price("a", 12.001, "10:00:01")])
+    })
+
+    expect(cellsOf("Name of a").slice(4)).toEqual(["12 Kč", "08:30", "10:00:01"])
+    expect(animate).not.toHaveBeenCalled()
+  })
+
+  test("AC-13: a new row does not flash", () => {
+    const store = showTable([item("a")])
+
+    act(() => {
+      store.set(addRowsAtom, [{ item: item("b"), price: price("b", 7) }])
+    })
+
+    expect(animate).not.toHaveBeenCalled()
   })
 })
 

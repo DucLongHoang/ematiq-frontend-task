@@ -1,6 +1,7 @@
 import { memo } from "react"
 import { Cuisine } from "./Cuisine.tsx"
 import { DietTags } from "./DietTags.tsx"
+import { PriceCell } from "./PriceCell.tsx"
 import { TextCell } from "./TextCell.tsx"
 import { TypeTag } from "./TypeTag.tsx"
 import type { RowState } from "./state.ts"
@@ -22,7 +23,7 @@ export const PriceRow = memo(function PriceRow({ row }: PriceRowProps) {
       <td>
         <DietTags item={item} />
       </td>
-      <TextCell textAtom={row.priceTextAtom} />
+      <PriceCell priceTextAtom={row.priceTextAtom} />
       <TextCell textAtom={row.createdAtTextAtom} />
       <TextCell textAtom={row.lastUpdateTextAtom} />
     </tr>
