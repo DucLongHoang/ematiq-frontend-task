@@ -8,11 +8,12 @@ export type PriceCellProps = { priceTextAtom: Atom<string> }
 
 export function PriceCell({ priceTextAtom }: PriceCellProps) {
   const store = useStore()
+  const priceText = useAtomValue(priceTextAtom)
 
   const flashOnChange = (cell: HTMLTableCellElement | null) =>
     store.sub(priceTextAtom, () => {
       cell?.animate(FLASH_KEYFRAMES, FLASH_OPTIONS)
     })
 
-  return <td ref={flashOnChange}>{useAtomValue(priceTextAtom)}</td>
+  return <td ref={flashOnChange}>{priceText}</td>
 }
