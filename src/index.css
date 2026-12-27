@@ -1,4 +1,4 @@
-/* Base only. Component styles come from Blueprint, imported in main.tsx. */
+/* Base and sortable headers. Other styles come from Blueprint, imported in main.tsx. */
 body {
   margin: 0;
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
@@ -6,4 +6,21 @@ body {
 
 #root {
   padding: 1rem;
+}
+
+.sort-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sort-arrow {
+  display: inline-block;
+  width: 1em;
+  margin-left: 0.25em;
+  font-size: 0.75em;
 }
