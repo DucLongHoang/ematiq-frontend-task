@@ -92,6 +92,13 @@ Only the cases whose failure would fail the task. Each test carries its AC id in
   and both `1 234` and `1234` find `1 234 Kč`
 - **And** a cuisine matches by flag, country code or country name
 
+### AC-14: an empty table says why
+
+- **Given** the page is open
+- **When** no item has arrived yet, or the filter matches no item
+- **Then** the page says that it is waiting for prices, or that nothing matches
+- **And** the message goes away as soon as a row shows
+
 ## Error resistance
 
 ### AC-09: invalid data costs only itself
@@ -140,5 +147,6 @@ Planned test files. An AC is done when its test exists and passes.
 | AC-09 | `src/data/decode.test.ts`, `src/data/http.test.ts`, `src/data/price-stream.test.ts`      | Unit                                                                  |
 | AC-10 | `src/data/fetch-queue.test.ts`, `src/data/queue-runner.test.ts`, `src/data/http.test.ts` | Unit, controlled time                                                 |
 | AC-11 | `src/data/fetch-queue.test.ts`, `src/data/http.test.ts`                                  | Unit, controlled time                                                 |
-| AC-12 | `src/data/price-stream.test.ts`                                                          | Integration, fake socket, controlled time                             |
+| AC-12 | `src/data/price-stream.test.ts`, `src/messages.test.tsx`                                 | Integration, fake socket, controlled time; the notice as a component  |
 | AC-13 | `src/table/render.test.tsx`                                                              | Component, records the flashed cells                                  |
+| AC-14 | `src/messages.test.tsx`                                                                  | Component                                                             |

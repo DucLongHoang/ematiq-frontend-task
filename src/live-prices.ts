@@ -4,7 +4,7 @@ import { startClock } from "./clock.ts"
 import { requestItems } from "./data/http.ts"
 import { startPriceStream } from "./data/price-stream.ts"
 import { startFetchQueue } from "./data/queue-runner.ts"
-import { addRowsAtom, nowAtom, updatePricesAtom } from "./table/state.ts"
+import { addRowsAtom, connectionStatusAtom, nowAtom, updatePricesAtom } from "./table/state.ts"
 
 export const runLivePrices = (store: Store): Effect.Effect<never> =>
   Effect.gen(function* () {
@@ -24,7 +24,13 @@ export const runLivePrices = (store: Store): Effect.Effect<never> =>
           store.set(updatePricesAtom, prices)
         }),
     })
-    yield* startPriceStream({ receivePrices, changeStatus: () => Effect.void })
+    yield* startPriceStream({
+      receivePrices,
+      changeStatus: (status) =>
+        Effect.sync(() => {
+          store.set(connectionStatusAtom, status)
+        }),
+    })
 
     return yield* Effect.never
   }).pipe(Effect.scoped)
