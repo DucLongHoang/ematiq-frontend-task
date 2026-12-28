@@ -103,5 +103,5 @@ None. The six questions raised while planning are answered in the decision log.
 In: the table, the behavior above, tests for the critical cases, a small end-to-end check and
 continuous integration.
 
-Out, listed in the README as "at scale": architecture dependency checks, statecharts,
+Out: architecture dependency checks, statecharts,
 model-based UI tests, runtime monitors, fault-injection proxies, mutation testing.
