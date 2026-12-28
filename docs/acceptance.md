@@ -147,6 +147,6 @@ Planned test files. An AC is done when its test exists and passes.
 | AC-09 | `src/data/decode.test.ts`, `src/data/http.test.ts`, `src/data/price-stream.test.ts`      | Unit                                                                  |
 | AC-10 | `src/data/fetch-queue.test.ts`, `src/data/queue-runner.test.ts`, `src/data/http.test.ts` | Unit, controlled time                                                 |
 | AC-11 | `src/data/fetch-queue.test.ts`, `src/data/http.test.ts`                                  | Unit, controlled time                                                 |
-| AC-12 | `src/data/price-stream.test.ts`, `src/messages.test.tsx`                                 | Integration, fake socket, controlled time; the notice as a component  |
+| AC-12 | `src/data/price-stream.test.ts`, `src/messages.test.tsx`                                 | Fake socket, controlled time; component; also `e2e/table.spec.ts`     |
 | AC-13 | `src/table/render.test.tsx`                                                              | Component, records the flashed cells                                  |
 | AC-14 | `src/messages.test.tsx`                                                                  | Component                                                             |
