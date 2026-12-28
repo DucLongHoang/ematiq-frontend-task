@@ -3,6 +3,7 @@ import { atom } from "jotai"
 import { Temporal } from "temporal-polyfill"
 import type { Item } from "../data/decode.ts"
 import type { PriceUpdateWithTime, TableRow } from "../data/fetch-queue.ts"
+import type { ConnectionStatus } from "../data/price-stream.ts"
 import { formatCreatedAt, formatLastUpdate } from "../format/date.ts"
 import { formatPrice } from "../format/price.ts"
 import { createIsShownAtom } from "./filter.ts"
@@ -18,9 +19,17 @@ export type RowState = Readonly<{
 
 export const nowAtom = atom(Temporal.ZonedDateTime.from("1970-01-01T00:00[UTC]"))
 
+export const connectionStatusAtom = atom<ConnectionStatus | undefined>(undefined)
+
 const rowsByIdAtom = atom<ReadonlyMap<string, RowState>>(new Map<string, RowState>())
 
 export const rowsAtom = atom((get) => [...get(rowsByIdAtom).values()])
+
+export const hasRowsAtom = atom((get) => get(rowsByIdAtom).size > 0)
+
+export const hasShownRowsAtom = atom((get) =>
+  get(rowsAtom).some(({ isShownAtom }) => get(isShownAtom)),
+)
 
 const createRow = ({ item, price }: TableRow): RowState => {
   const priceAtom = atom(price)
