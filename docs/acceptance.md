@@ -133,6 +133,7 @@ Only the cases whose failure would fail the task. Each test carries its AC id in
 - **When** the stream disconnects
 - **Then** the rows stay, the page shows that it is disconnected, and it reconnects on its own
 - **And** after reconnecting, new prices are applied and the status clears
+- **And** a connection that does not open within 10 s counts as disconnected
 
 ## Coverage
 
