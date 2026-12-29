@@ -29,7 +29,7 @@ WebSocket ──> decode ──> item in the table? ── yes ──> update it
 
 **At most one HTTP request every 5 seconds.** New items wait and share the next request. Retries wait their turn too, so they cannot break the limit.
 
-**Errors.** Invalid entries are dropped and logged. Items from a failed request are asked for again; after 3 failures they wait for their next price change. If the server rejects a request with a 400, the batch is halved until the bad id is found. If the WebSocket closes, the rows stay, a notice appears and the page reconnects.
+**Errors.** Invalid entries are dropped and logged. After a failed request the next one asks for half as many items, so one bad item cannot block the others. After 3 failures an item waits for its next price change. If the server rejects a request with a 400, the batch is halved until the bad id is found. If the WebSocket closes, the rows stay, a notice appears and the page reconnects.
 
 ## Choices
 

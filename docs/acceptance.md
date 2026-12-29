@@ -34,6 +34,7 @@ Only the cases whose failure would fail the task. Each test carries its AC id in
 - **When** requests succeed, fail or time out, in any order
 - **Then** any two requests start at least 5 s apart, and no two are in flight together
 - **And** the first request is sent without waiting
+- **And** a request asks for at most 200 items
 
 ### AC-04: a new item appears once, with its latest price
 
@@ -116,6 +117,8 @@ Only the cases whose failure would fail the task. Each test carries its AC id in
 - **Then** the returned items appear, and the missing ones are requested again and appear with
   their latest price
 - **And** after 3 failed attempts an item is no longer requested until its price changes again
+- **And** after a failure the next request asks for half as many items, and after a success for
+  all of them again, so an item that always fails does not block the others
 
 ### AC-11: one invalid id does not block the others
 
