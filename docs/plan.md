@@ -72,6 +72,7 @@ Facts about the server that shape the plan (observed, not only specified):
 | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------- |
 | Validate everything from the server where it enters; drop and log only the invalid entry | One bad entry must not cost the good ones                               | Trusting the types; rejecting the whole message                 |
 | Drop items whose creation date is outside the years 1 to 9999                            | Dates near the limit of the date library crash the page while rendering | Catching the crash in the table: the row would still be missing |
+| Give up on a connection that does not open within 10 s                                   | The browser may wait for minutes without an error                       | Waiting: the page looks fine and never fills                    |
 | Reconnect the stream with growing delays, keep the table, show the connection status     | Old prices with a warning are more useful than an empty page            | Clearing the table; failing silently                            |
 
 ### Display

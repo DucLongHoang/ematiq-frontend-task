@@ -6,6 +6,7 @@ import type { ReceivePrices } from "./queue-runner.ts"
 
 const PRICES_URL = "ws://localhost:3000"
 const MAX_WAIT_SECONDS = 30
+const OPENING_TIMEOUT = "10 seconds"
 
 export type ConnectionStatus = "connected" | "disconnected"
 
@@ -43,10 +44,18 @@ const followConnection = ({ receivePrices, changeStatus }: StreamConnections) =>
   Effect.gen(function* () {
     const events = yield* Queue.unbounded<SocketEvent>()
     yield* openSocket(events)
+    const nextEvent = Queue.take(events)
+    const openingEvent = nextEvent.pipe(
+      Effect.timeoutTo({
+        duration: OPENING_TIMEOUT,
+        onSuccess: (event) => event,
+        onTimeout: (): SocketEvent => ({ type: "closed" }),
+      }),
+    )
     let wasOpened = false
 
     while (true) {
-      const event = yield* Queue.take(events)
+      const event = yield* wasOpened ? nextEvent : openingEvent
 
       if (event.type === "closed") {
         return wasOpened

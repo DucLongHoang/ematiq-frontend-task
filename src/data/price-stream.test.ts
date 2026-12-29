@@ -143,6 +143,38 @@ describe("AC-12: the stream reconnects", () => {
       }),
     ))
 
+  test("AC-12: a connection that does not open within 10 s is given up", () =>
+    simulate(
+      Effect.gen(function* () {
+        const { sockets, statuses, openedAt } = yield* startWorld()
+
+        yield* TestClock.adjust("9999 millis")
+        expect(statuses).toEqual([])
+
+        yield* TestClock.adjust("1 millis")
+        expect(statuses).toEqual(["disconnected"])
+        expect(sockets[0]?.isClosed).toBe(true)
+
+        yield* TestClock.adjust("1 second")
+        expect(openedAt).toEqual([0, 11])
+      }),
+    ))
+
+  test("AC-12: an open connection may stay quiet for longer than 10 s", () =>
+    simulate(
+      Effect.gen(function* () {
+        const { sockets, statuses, act } = yield* startWorld()
+
+        yield* act((socket) => {
+          socket.open()
+        })
+        yield* TestClock.adjust("1 minute")
+
+        expect(sockets).toHaveLength(1)
+        expect(statuses).toEqual(["connected"])
+      }),
+    ))
+
   test("AC-12: a successful connection makes the next wait short again", () =>
     simulate(
       Effect.gen(function* () {
