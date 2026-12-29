@@ -34,6 +34,7 @@ Only the cases whose failure would fail the task. Each test carries its AC id in
 - **When** requests succeed, fail or time out, in any order
 - **Then** any two requests start at least 5 s apart, and no two are in flight together
 - **And** the first request is sent without waiting
+- **And** a redirect counts as a failure and is not followed
 - **And** a request asks for at most 200 items
 
 ### AC-04: a new item appears once, with its latest price

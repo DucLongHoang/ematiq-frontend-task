@@ -14,7 +14,7 @@ const failuresByStatus: Readonly<Partial<Record<number, RequestFailure>>> = {
 
 const fetchResponse = async (ids: ItemIds, signal: AbortSignal) => {
   const query = new URLSearchParams(ids.map((id) => ["id", id]))
-  const response = await fetch(`${ITEMS_URL}?${query}`, { signal })
+  const response = await fetch(`${ITEMS_URL}?${query}`, { signal, redirect: "error" })
 
   return { isOk: response.ok, status: response.status, body: await response.text() }
 }
