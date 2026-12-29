@@ -61,6 +61,7 @@ Only the cases whose failure would fail the task. Each test carries its AC id in
 | 56.123    | CZK      | `56,12 Kč`      |
 | 1234      | CZK      | `1 234 Kč`      |
 | 9876543.2 | EUR      | `9 876 543,2 €` |
+| -0.001    | CZK      | `0 Kč`          |
 
 ### AC-06: dates
 

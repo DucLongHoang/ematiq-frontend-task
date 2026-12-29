@@ -18,4 +18,12 @@ describe("AC-05: prices", () => {
   test("AC-05: floating-point leftovers do not show", () => {
     expect(withPlainSpaces(formatPrice(0.1 + 0.2, "CZK"))).toBe("0,3 Kč")
   })
+
+  test.each([
+    [-0, "0 Kč"],
+    [-0.001, "0 Kč"],
+    [-5, "-5 Kč"],
+  ])("AC-05: %d has a minus only when the shown amount is below zero", (amount, expected) => {
+    expect(withPlainSpaces(formatPrice(amount, "CZK"))).toBe(expected)
+  })
 })

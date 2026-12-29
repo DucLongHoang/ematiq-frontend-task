@@ -6,6 +6,7 @@ const createFormatter = (currency: Currency) =>
     currency,
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
+    signDisplay: "negative",
   })
 
 const formatters: Readonly<Record<Currency, Intl.NumberFormat>> = {
