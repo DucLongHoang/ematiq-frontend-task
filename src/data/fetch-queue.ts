@@ -2,6 +2,7 @@ import type { Temporal } from "temporal-polyfill"
 import type { Item, PriceUpdate } from "./decode.ts"
 
 const MAX_FAILED_ATTEMPTS = 3
+const MAX_BATCH_SIZE = 200
 
 type WithTime<T> = T & Readonly<{ at: Temporal.Instant }>
 
@@ -15,6 +16,7 @@ type WaitingPrice = Readonly<{ price: PriceUpdateWithTime; failedAttempts: numbe
 
 export type FetchQueue = Readonly<{
   canRequest: boolean
+  batchSize: number
   requestedIds: ItemIds
   waitingPrices: ReadonlyMap<string, WaitingPrice>
   suspectBatches: readonly ItemIds[]
@@ -40,6 +42,7 @@ type QueueResult = readonly [FetchQueue, readonly QueueCommand[]]
 
 export const emptyQueue: FetchQueue = {
   canRequest: true,
+  batchSize: MAX_BATCH_SIZE,
   requestedIds: [],
   waitingPrices: new Map(),
   suspectBatches: [],
@@ -75,22 +78,21 @@ const receivePrices = (queue: FetchQueue, prices: readonly PriceUpdateWithTime[]
   ]
 }
 
-const countFailedAttempt = (
+const moveFailedToEnd = (
   waitingPrices: FetchQueue["waitingPrices"],
   ids: ItemIds,
 ): FetchQueue["waitingPrices"] => {
-  const failed = new Set(ids)
+  const failed = ids.flatMap((id): Array<[string, WaitingPrice]> => {
+    const entry = waitingPrices.get(id)
 
-  return new Map(
-    [...waitingPrices].map(([id, entry]) => [
-      id,
-      failed.has(id) ? { ...entry, failedAttempts: entry.failedAttempts + 1 } : entry,
-    ]),
-  )
+    return entry ? [[id, { ...entry, failedAttempts: entry.failedAttempts + 1 }]] : []
+  })
+
+  return new Map([...removeFromWaiting(waitingPrices, ids), ...failed])
 }
 
 const retryOrGiveUp = (queue: FetchQueue, ids: ItemIds): QueueResult => {
-  const waitingPrices = countFailedAttempt(queue.waitingPrices, ids)
+  const waitingPrices = moveFailedToEnd(queue.waitingPrices, ids)
   const abandonedIds = [...waitingPrices]
     .filter(([, { failedAttempts }]) => failedAttempts >= MAX_FAILED_ATTEMPTS)
     .map(([id]) => id)
@@ -107,6 +109,9 @@ const retryOrGiveUp = (queue: FetchQueue, ids: ItemIds): QueueResult => {
   ]
 }
 
+const retryWithFewer = (queue: FetchQueue, batch: ItemIds): QueueResult =>
+  retryOrGiveUp({ ...queue, batchSize: Math.ceil(batch.length / 2) }, batch)
+
 const receiveItems = (queue: FetchQueue, batch: ItemIds, items: readonly Item[]): QueueResult => {
   const itemsById = new Map(items.map((item) => [item.id, item]))
   const rows = batch.flatMap((id): TableRow[] => {
@@ -119,6 +124,7 @@ const receiveItems = (queue: FetchQueue, batch: ItemIds, items: readonly Item[])
   const [next, problems] = retryOrGiveUp(
     {
       ...queue,
+      batchSize: MAX_BATCH_SIZE,
       idsInTable: new Set([...queue.idsInTable, ...added]),
       waitingPrices: removeFromWaiting(queue.waitingPrices, added),
     },
@@ -162,7 +168,7 @@ const dropRefusedBatch = (queue: FetchQueue, batch: ItemIds): QueueResult => [
 ]
 
 const failureHandlers: Readonly<Record<RequestFailure, typeof dropRefusedBatch>> = {
-  temporary: retryOrGiveUp,
+  temporary: retryWithFewer,
   invalidId: splitOrReject,
   refused: dropRefusedBatch,
 }
@@ -189,7 +195,7 @@ const updateQueue = (queue: FetchQueue, event: QueueEvent): QueueResult => {
 
 const planNextRequest = (queue: FetchQueue): QueueResult => {
   const [suspectBatch, ...suspectBatches] = queue.suspectBatches
-  const ids = suspectBatch ?? [...queue.waitingPrices.keys()]
+  const ids = suspectBatch ?? [...queue.waitingPrices.keys()].slice(0, queue.batchSize)
 
   if (!queue.canRequest || queue.requestedIds.length > 0 || ids.length === 0) {
     return [queue, []]

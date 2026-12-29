@@ -88,6 +88,17 @@ describe("AC-03: at most one request per 5 seconds", () => {
     expect(steps.map(fetchedIds)).toEqual([[["a"]], [], [], [["b"]]])
   })
 
+  test("AC-03: a request asks for at most 200 items, and the rest wait their turn", () => {
+    const ids = Array.from({ length: 250 }, (_, index) => `item-${index}`)
+    const { steps } = run([
+      prices(...ids.map((id) => price(id))),
+      items(...ids.slice(0, 200)),
+      requestAllowed,
+    ])
+
+    expect(steps.map(fetchedIds)).toEqual([[ids.slice(0, 200)], [], [ids.slice(200)]])
+  })
+
   test("AC-03: no order of events sends a request early or beside another", () => {
     const id = FastCheck.constantFrom("a", "b", "c", "d", "e")
     const event = FastCheck.oneof(
@@ -171,24 +182,20 @@ describe("AC-04: a new item appears once, with its latest price", () => {
 })
 
 describe("AC-10: a failed request loses no items", () => {
-  test("AC-10: the items go out again with newer ones and keep their latest price", () => {
+  test("AC-10: a failed item goes out again after the waiting ones, with its latest price", () => {
     const { steps, last } = run([
       prices(price("a", 1, 1)),
       prices(price("a", 2, 2), price("b", 5, 2)),
       temporaryFailure,
       requestAllowed,
-      items("a", "b"),
+      items("b"),
+      requestAllowed,
+      items("a"),
     ])
 
-    expect(steps.map(fetchedIds)).toEqual([[["a"]], [], [], [["a", "b"]], []])
+    expect(steps.flatMap(fetchedIds)).toEqual([["a"], ["b"], ["a"]])
     expect(last).toEqual([
-      {
-        type: "addRows",
-        rows: [
-          { item: item("a"), price: price("a", 2, 2) },
-          { item: item("b"), price: price("b", 5, 2) },
-        ],
-      },
+      { type: "addRows", rows: [{ item: item("a"), price: price("a", 2, 2) }] },
     ])
   })
 
@@ -217,6 +224,45 @@ describe("AC-10: a failed request loses no items", () => {
 
     expect(steps.flatMap(fetchedIds)).toHaveLength(3)
     expect(steps.flatMap(problems)).toHaveLength(1)
+  })
+
+  test("AC-10: one item that always fails does not block the others", () => {
+    const { steps } = run([
+      prices(...["a", "b", "c", "bad"].map((id) => price(id))),
+      temporaryFailure,
+      requestAllowed,
+      items("a", "b"),
+      requestAllowed,
+      temporaryFailure,
+      requestAllowed,
+      items("c"),
+      requestAllowed,
+      temporaryFailure,
+      requestAllowed,
+    ])
+
+    expect(steps.flatMap(fetchedIds)).toEqual([
+      ["a", "b", "c", "bad"],
+      ["a", "b"],
+      ["c", "bad"],
+      ["c"],
+      ["bad"],
+    ])
+    expect(steps.flatMap(addedIds)).toEqual(["a", "b", "c"])
+    expect(steps.flatMap(problems)).toEqual(["Gave up on bad after 3 failed requests"])
+  })
+
+  test("AC-10: after a success the next request asks for everything again", () => {
+    const { steps } = run([
+      prices(...["a", "b", "c", "d"].map((id) => price(id))),
+      temporaryFailure,
+      requestAllowed,
+      items("a", "b"),
+      prices(price("e"), price("f")),
+      requestAllowed,
+    ])
+
+    expect(steps.flatMap(fetchedIds).at(-1)).toEqual(["c", "d", "e", "f"])
   })
 
   test("AC-10: a refused request is logged and not repeated", () => {
