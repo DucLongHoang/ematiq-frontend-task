@@ -1,4 +1,4 @@
-import type { Page, WebSocketRoute } from "@playwright/test"
+import type { Locator, Page, WebSocketRoute } from "@playwright/test"
 import { expect, test } from "@playwright/test"
 
 const NAME = 1
@@ -9,6 +9,9 @@ const shownRows = (page: Page) => page.locator("tbody tr").filter({ visible: tru
 
 const shownTexts = (page: Page, column: number) =>
   shownRows(page).locator(`td:nth-child(${column})`).allTextContents()
+
+const hiddenWidth = (element: Locator) =>
+  element.evaluate(({ scrollWidth, clientWidth }) => scrollWidth - clientWidth)
 
 const toAmount = (price: string) => Number(price.replaceAll(/[^\d,]/g, "").replace(",", "."))
 
@@ -42,6 +45,34 @@ test("AC-04, AC-07, AC-08: live items arrive, sort and filter", async ({ page })
 
   await filter.clear()
   expect((await shownTexts(page, NAME)).length).toBeGreaterThanOrEqual(names.length)
+})
+
+test("AC-05, AC-09: long prices fit, and a huge name or price does not widen the page", async ({
+  page,
+}) => {
+  await page.routeWebSocket(/localhost:3000/, (connection) => {
+    connection.send('[["long", 9876543.2, "EUR"], ["huge", 1e300, "CZK"]]')
+  })
+  await page.route(/\/items/, (route) =>
+    route.fulfill({
+      headers: { "access-control-allow-origin": "*" },
+      json: ["long", "huge"].map((id) => ({
+        id,
+        name: id === "huge" ? "W".repeat(10_000) : id,
+        type: "food",
+        cuisineCountry: "CZE",
+        createdAt: "2025-01-16T12:20:26.408Z",
+      })),
+    }),
+  )
+
+  await page.goto("/")
+  await expect(shownRows(page)).toHaveCount(2)
+
+  const longPrice = shownRows(page).first().locator(`td:nth-child(${PRICE})`)
+  await expect(longPrice).toHaveText(/^9\s876\s543,2\s€$/)
+  expect(await hiddenWidth(longPrice)).toBe(0)
+  expect(await hiddenWidth(page.locator("html"))).toBe(0)
 })
 
 test("AC-12: a lost connection shows a notice until it is back", async ({ page }) => {
