@@ -44,7 +44,11 @@ body {
 }
 
 .price-table th:nth-child(4) {
-  width: 15rem;
+  width: 14rem;
+}
+
+.price-table th:nth-child(5) {
+  width: 9rem;
 }
 
 .price-table th:nth-child(6) {
@@ -57,6 +61,11 @@ body {
 
 .price-table tbody tr:nth-child(odd of :not([hidden])) td {
   background: color-mix(in srgb, var(--bp-palette-gray-3) 15%, transparent);
+}
+
+.price-table td {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .price-table td > * + * {
