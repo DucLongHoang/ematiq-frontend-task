@@ -109,6 +109,8 @@ describe("AC-09: item responses", () => {
     ["a missing name", { name: undefined }],
     ["an unreadable date", { createdAt: "yesterday" }],
     ["a date without a time zone", { createdAt: "2025-01-16T12:20:26" }],
+    ["a date too far in the future to display", { createdAt: "+275760-09-13T00:00:00Z" }],
+    ["a date too far in the past to display", { createdAt: "-271821-04-20T00:00:00Z" }],
     ["a flag as text", { isVegan: "yes" }],
   ])("AC-09: %s costs only that item", (_case, change) => {
     const items = [

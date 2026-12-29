@@ -48,6 +48,13 @@ export type PriceUpdate = typeof PriceUpdate.Type
 
 export const decodePriceMessage = decodeListOf(PriceUpdate)
 
+const EARLIEST_DATE = Temporal.Instant.from("0001-01-01T00:00:00Z")
+const LATEST_DATE = Temporal.Instant.from("9999-12-31T00:00:00Z")
+
+const isDisplayable = (instant: Temporal.Instant) =>
+  Temporal.Instant.compare(instant, EARLIEST_DATE) >= 0 &&
+  Temporal.Instant.compare(instant, LATEST_DATE) <= 0
+
 const InstantFromString = Schema.transformOrFail(
   Schema.String,
   Schema.declare((input: unknown): input is Temporal.Instant => input instanceof Temporal.Instant),
@@ -69,7 +76,9 @@ const Item = Schema.Struct({
   name: Schema.String,
   type: Schema.Literal("food", "drink"),
   cuisineCountry: Schema.String,
-  createdAt: InstantFromString,
+  createdAt: InstantFromString.pipe(
+    Schema.filter(isDisplayable, { message: () => "Expected a year from 1 to 9999" }),
+  ),
   isVegetarian: Flag,
   isVegan: Flag,
   isAlcoholic: Flag,
