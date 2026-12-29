@@ -107,6 +107,7 @@ Only the cases whose failure would fail the task. Each test carries its AC id in
 - **When** a message or response contains a malformed entry, or is not readable at all
 - **Then** the malformed part is dropped and logged, valid entries beside it are applied,
   and later updates still work
+- **And** a creation date outside the years 1 to 9999 counts as malformed
 
 ### AC-10: a failed request loses no items
 
