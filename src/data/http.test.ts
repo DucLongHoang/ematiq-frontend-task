@@ -67,6 +67,22 @@ describe("AC-03: at most one request per 5 seconds", () => {
   })
 })
 
+describe("AC-03: a redirect is not followed", () => {
+  test("AC-03: the server gets one request and the items wait for the next one", async () => {
+    let requests = 0
+    answerWith(() => {
+      requests += 1
+
+      return HttpResponse.redirect(ITEMS_URL)
+    })
+
+    const { result } = await run(["a"])
+
+    expect(requests).toBe(1)
+    expect(result).toEqual(Either.left("temporary"))
+  })
+})
+
 describe("AC-09: invalid data costs only itself", () => {
   test("AC-09: a malformed item is dropped and logged, and the others are kept", async () => {
     answerWith(() => HttpResponse.json([itemJson("a"), { id: "b" }, itemJson("c")]))
